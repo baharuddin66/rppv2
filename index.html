@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Perencanaan Pembelajaran Mendalam (Kurikulum Merdeka)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Pengaturan font dasar antarmuka aplikasi */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Gaya khusus dokumen resmi siap cetak di panel pratinjau */
+    .doc-paper {
+      font-family: "Times New Roman", Times, Arial, serif;
+      font-size: 11pt;
+      line-height: 1.35;
+      color: #111827;
+      background-color: #ffffff;
+    }
+
+    .doc-paper table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .doc-paper th,
+    .doc-paper td {
+      border: 1px solid #111827;
+      padding: 4.5px 7px;
+      vertical-align: top;
+    }
+
+    .doc-paper .identitas-table th,
+    .doc-paper .identitas-table td {
+      padding: 2.5px 7px;
+      line-height: 1.25;
+    }
+
+    .doc-section-header {
+      background-color: #F3F4F6;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    /* Penomoran baris Tujuan Pembelajaran agar rapi di layar, cetak, dan Word */
+    .tp-list {
+      margin: 0;
+      padding: 0;
+    }
+
+    .tp-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 4px;
+    }
+
+    .tp-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .tp-num {
+      flex: 0 0 20px;
+      font-weight: 600;
+    }
+
+    .tp-text {
+      flex: 1;
+      text-align: justify;
+    }
+
+    /* Daftar bullet berurutan untuk Pengalaman Belajar agar rapi di layar, cetak, dan Word */
+    .exp-list {
+      margin: 0;
+      padding: 0;
+    }
+
+    .exp-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 4px;
+    }
+
+    .exp-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-bullet {
+      flex: 0 0 14px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .exp-text {
+      flex: 1;
+      text-align: justify;
+    }
+
+    /* Badge / tag pembelajaran mendalam & literasi/numerasi */
+    .dl-tag {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 9.5pt;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 4px;
+      margin-bottom: 2px;
+      border: 1px solid transparent;
+    }
+
+    .tag-berkesadaran {
+      background-color: #EEF2FF;
+      color: #3730A3;
+      border-color: #C7D2FE;
+    }
+
+    .tag-bermakna {
+      background-color: #ECFDF5;
+      color: #065F46;
+      border-color: #A7F3D0;
+    }
+
+    .tag-menggembirakan {
+      background-color: #FEF3C7;
+      color: #92400E;
+      border-color: #FDE68A;
+    }
+
+    .tag-literasi {
+      background-color: #E0F2FE;
+      color: #0369A1;
+      border-color: #BAE6FD;
+    }
+
+    .tag-numerasi {
+      background-color: #FCE7F3;
+      color: #9D174D;
+      border-color: #FBCFE8;
+    }
+
+    /* Tata letak 4 kolom x 2 baris untuk Dimensi Profil Lulusan */
+    .grid-dpl {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .dpl-box {
+      border: 1px solid #94a3b8;
+      padding: 4px 6px;
+      font-size: 9.5pt;
+      line-height: 1.3;
+      background-color: #ffffff;
+    }
+
+    /* Tata letak tanda tangan dua kolom tanpa garis tabel */
+    .sig-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      margin-top: 20px;
+      font-size: 11pt;
+    }
+
+    .sig-col {
+      text-align: center;
+    }
+
+    .sig-space {
+      height: 58px;
+    }
+
+    /* Saat tag disembunyikan untuk cetak bersih */
+    .hide-dl-tags .dl-tag {
+      display: none !important;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 14mm;
+      }
+
+      body {
+        background-color: #ffffff !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .grid-dpl {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .dpl-box {
+        border: 1px solid #94a3b8;
+        padding: 4px 6px;
+        font-size: 9.5pt;
+        line-height: 1.3;
+        background-color: #ffffff;
+      }
+
+      .sig-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px;
+        margin-top: 16px;
+        font-size: 10.5pt;
+      }
+
+      .sig-col {
+        text-align: center;
+      }
+
+      .sig-space {
+        height: 52px;
+      }
+
+      /* Saat tag disembunyikan untuk cetak bersih */
+      .hide-dl-tags .dl-tag {
+        display: none !important;
+      }
+
+      .print-full-width {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+      }
+
+      .doc-paper {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+
+      tr, .avoid-break {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      h1, h2, h3, .doc-section-header {
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 antialiased">
+  <div id="root"></div>
+
+  <!-- Memuat React & ReactDOM serta Babel Standalone untuk menjalankan JSX di browser -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState, useRef, useEffect } = React;
+
+    // Daftar 8 Dimensi Profil Lulusan sesuai struktur baku
+    const DPL_LIST = [
+      { id: 'dpl1', code: 'DPL 1', label: 'Keimanan dan Ketakwaan terhadap Tuhan YME' },
+      { id: 'dpl2', code: 'DPL 2', label: 'Kewargaan' },
+      { id: 'dpl3', code: 'DPL 3', label: 'Penalaran Kritis' },
+      { id: 'dpl4', code: 'DPL 4', label: 'Kreativitas' },
+      { id: 'dpl5', code: 'DPL 5', label: 'Kolaborasi' },
+      { id: 'dpl6', code: 'DPL 6', label: 'Kemandirian' },
+      { id: 'dpl7', code: 'DPL 7', label: 'Kesehatan' },
+      { id: 'dpl8', code: 'DPL 8', label: 'Komunikasi' },
+    ];
+
+    /**
+     * Fungsi utilitas untuk memformat teks bernarasi tag pembelajaran mendalam
+     * menjadi elemen React berlabel warna tipis.
+     */
+    function renderTaggedText(text) {
+      if (!text) return null;
+      // Memecah teks berdasarkan pola [Berkesadaran], [Bermakna], [Menggembirakan], [Literasi], [Numerasi]
+      const regex = /(\[(?:Berkesadaran|Bermakna|Menggembirakan|Literasi|Numerasi)\])/gi;
+      const parts = text.split(regex);
+
+      return parts.map((part, idx) => {
+        const lower = part.toLowerCase();
+        if (lower === '[berkesadaran]') {
+          return <span key={idx} className="dl-tag tag-berkesadaran">[Berkesadaran]</span>;
+        }
+        if (lower === '[bermakna]') {
+          return <span key={idx} className="dl-tag tag-bermakna">[Bermakna]</span>;
+        }
+        if (lower === '[menggembirakan]') {
+          return <span key={idx} className="dl-tag tag-menggembirakan">[Menggembirakan]</span>;
+        }
+        if (lower === '[literasi]') {
+          return <span key={idx} className="dl-tag tag-literasi">[Literasi]</span>;
+        }
+        if (lower === '[numerasi]') {
+          return <span key={idx} className="dl-tag tag-numerasi">[Numerasi]</span>;
+        }
+        return <React.Fragment key={idx}>{part}</React.Fragment>;
+      });
+    }
+
+    /**
+     * Memecah teks Tujuan Pembelajaran multi-baris menjadi daftar bernomor (1., 2., 3., ...)
+     * serta membantu merender secara rapi baik di pratinjau maupun saat ekspor Word.
+     */
+    function parseNumberedTP(rawText) {
+      if (!rawText) return [];
+      const lines = String(rawText)
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+      return lines.map((line, index) => {
+        const match = line.match(/^(\d+)[.)]\s*(.+)$/);
+        if (match) {
+          return {
+            num: `${match[1]}.`,
+            text: match[2].trim(),
+          };
+        }
+        return {
+          num: `${index + 1}.`,
+          text: line,
+        };
+      });
+    }
+
+    function renderTujuanPembelajaran(rawText) {
+      const items = parseNumberedTP(rawText);
+      if (items.length === 0) return null;
+      return (
+        <div className="tp-list">
+          {items.map((item, idx) => (
+            <div key={idx} className="tp-item">
+              <span className="tp-num">{item.num}</span>
+              <span className="tp-text">{item.text}</span>
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    /**
+     * Memecah teks aktivitas pembelajaran (Memahami / Mengaplikasikan / Merefleksikan)
+     * menjadi daftar bullet berurutan per langkah agar rapi di layar, cetak PDF, dan Word.
+     */
+    function parseActivityBullets(rawText) {
+      if (!rawText) return [];
+      const cleaned = String(rawText).trim();
+      if (!cleaned) return [];
+
+      // Jika sudah menggunakan baris baru atau awalan bullet/nomor, pecah per baris
+      if (/\r?\n/.test(cleaned)) {
+        return cleaned
+          .split(/\r?\n/)
+          .map((line) => line.replace(/^(?:•|\*|-|\d+[.)])\s*/, '').trim())
+          .filter(Boolean);
+      }
+
+      // Jika berupa satu paragraf berurutan, pecah berdasarkan batas kalimat (". ") secara berurutan
+      const sentences = cleaned
+        .split(/\.\s+/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .map((s) => (/[.!?]$/.test(s) ? s : `${s}.`));
+
+      return sentences.length > 0 ? sentences : [cleaned];
+    }
+
+    function renderActivityBullets(rawText) {
+      const bullets = parseActivityBullets(rawText);
+      if (bullets.length === 0) return null;
+      return (
+        <div className="exp-list">
+          {bullets.map((bulletText, idx) => (
+            <div key={idx} className="exp-item">
+              <span className="exp-bullet">&bull;</span>
+              <span className="exp-text">{renderTaggedText(bulletText)}</span>
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    /**
+     * Mengonversi teks bernarasi tag menjadi HTML berlabel/bertag untuk kebutuhan ekspor Word.
+     */
+    function formatTaggedHtmlForWord(rawText) {
+      if (!rawText) return '';
+      const regex = /(\[(?:Berkesadaran|Bermakna|Menggembirakan|Literasi|Numerasi)\])/gi;
+      return String(rawText)
+        .split(regex)
+        .map((part) => {
+          const lower = part.toLowerCase();
+          if (
+            lower === '[berkesadaran]' ||
+            lower === '[bermakna]' ||
+            lower === '[menggembirakan]' ||
+            lower === '[literasi]' ||
+            lower === '[numerasi]'
+          ) {
+            return `<span class="dl-tag">${part}</span>`;
+          }
+          return part;
+        })
+        .join('');
+    }
+
+    /**
+     * Generator Cerdas Lokal (Fallback & Instan) berbasis mata pelajaran dan materi pokok.
+     * Digunakan otomatis ketika API Key kosong atau saat terjadi gangguan jaringan/API.
+     */
+    function generateSmartPlanLocal({ mapel, faseKelas, materi, jumlahPertemuan }) {
+      const cleanMapel = (mapel || 'Mata Pelajaran').trim();
+      const cleanFase = (faseKelas || 'Fase E / X / 1').trim();
+      const cleanMateri = (materi || 'Konsep Dasar dan Penerapan').trim();
+      const lowerMapel = cleanMapel.toLowerCase();
+      const lowerMateri = cleanMateri.toLowerCase();
+
+      // Parsing jumlah pertemuan (minimal 1, maksimal 6 agar rapi)
+      const parsedCount = parseInt(jumlahPertemuan, 10);
+      const pertemuanCount = !isNaN(parsedCount) && parsedCount > 0 ? Math.min(parsedCount, 6) : 2;
+
+      // Penentuan profil domain mata pelajaran
+      const isSains = lowerMapel.includes('kimia') || lowerMapel.includes('fisika') || lowerMapel.includes('biologi') || lowerMapel.includes('ipa');
+      const isMatematika = lowerMapel.includes('matematika') || lowerMapel.includes('statistik');
+      const isSosial = lowerMapel.includes('sejarah') || lowerMapel.includes('geografi') || lowerMapel.includes('sosiologi') || lowerMapel.includes('ekonomi') || lowerMapel.includes('ips') || lowerMapel.includes('pancasila');
+      const isBahasa = lowerMapel.includes('bahasa') || lowerMapel.includes('sastra');
+
+      // Menentukan dimensi profil lulusan yang paling relevan
+      const selectedDpl = {
+        dpl1: isSains || isSosial || lowerMapel.includes('agama') || lowerMapel.includes('pancasila'),
+        dpl2: isSosial || lowerMapel.includes('pancasila') || lowerMapel.includes('lingkungan') || lowerMateri.includes('lingkungan'),
+        dpl3: true,
+        dpl4: true,
+        dpl5: true,
+        dpl6: true,
+        dpl7: isSains || lowerMapel.includes('pjok') || lowerMateri.includes('kesehatan') || lowerMateri.includes('zat'),
+        dpl8: true,
+      };
+
+      const kesiapanMurid = `Murid pada ${cleanFase} umumnya telah memiliki pengetahuan dasar sehari-hari yang berkaitan dengan ${cleanMateri}, namun variasi tingkat pemahaman konseptual dan keterampilan analisis data masih beragam. Sebagian murid lebih cepat menangkap konsep melalui visualisasi, simulasi, atau praktik langsung, sedangkan lainnya melalui diskusi terarah dan pemecahan masalah kontekstual. Kesiapan kognitif murid diarahkan untuk menghubungkan pengalaman awal dengan analisis konsep ${cleanMateri} secara bertahap dan terstruktur.`;
+
+      const karakteristikMapel = isSains
+        ? `${cleanMapel} memiliki karakteristik keilmuan yang bersifat empiris, analitis, dan berbasis inkuiri ilmiah untuk memahami gejala serta proses alam. Materi ${cleanMateri} sangat relevan untuk melatih kemampuan observasi, perumusan hipotesis, pengolahan data kuantitatif, serta pemahaman aplikasi prinsip keilmuan dalam kehidupan nyata dan kelestarian lingkungan.`
+        : isMatematika
+        ? `${cleanMapel} menekankan penalaran logis, struktur konsep bertingkat, pemodelan matematis, dan ketepatan pemecahan masalah. Materi ${cleanMateri} relevan untuk mengasah ketelitian simbolik, interpretasi pola dan angka, serta penerapan model kuantitatif pada situasi kontekstual sehari-hari.`
+        : isSosial
+        ? `${cleanMapel} berfokus pada pemahaman dinamika manusia, ruang, waktu, nilai sosial, serta interaksi masyarakat secara kritis dan kontekstual. Materi ${cleanMateri} relevan untuk melatih analisis fenomena sosial-kemasyarakatan, empati, serta pengambilan keputusan yang bertanggung jawab.`
+        : isBahasa
+        ? `${cleanMapel} berorientasi pada penguatan literasi kritis, komunikasi efektif, pemahaman teks multimodal, dan ekspresi gagasan secara runtut. Materi ${cleanMateri} relevan untuk melatih ketajaman membaca, menyusun argumen berbasis bukti, serta berkomunikasi secara persuasif dan santun.`
+        : `${cleanMapel} mengembangkan penguasaan konsep inti, keterampilan proses, dan penerapan praktis yang bermakna bagi peserta didik. Materi ${cleanMateri} relevan untuk memperkuat pemahaman konseptual sekaligus keterampilan berpikir tingkat tinggi dalam konteks keseharian murid.`;
+
+      const tujuanPembelajaran = isSains
+        ? [
+            `1. Mengidentifikasi konsep-konsep dasar serta fenomena faktual pada materi ${cleanMateri} dalam ${cleanMapel} (${cleanFase}) secara tepat berdasarkan hasil pengamatan dan studi literatur.`,
+            `2. Menganalisis hubungan antarvariabel, data kuantitatif, serta faktor-faktor yang memengaruhi ${cleanMateri} melalui kegiatan penyelidikan atau eksperimen terarah.`,
+            `3. Mengevaluasi ketepatan prosedur, data hasil percobaan, dan kesimpulan ilmiah mengenai ${cleanMateri} berdasarkan bukti empiris yang terukur.`,
+            `4. Merancang dan menyajikan solusi atau laporan penyelidikan berbasis ${cleanMateri} secara sistematis, argumentatif, dan komunikatif dalam diskusi maupun presentasi kelompok.`
+          ].join('\n')
+        : isMatematika
+        ? [
+            `1. Mengidentifikasi unsur, definisi, dan pola matematis utama pada materi ${cleanMateri} dalam ${cleanMapel} (${cleanFase}) secara akurat.`,
+            `2. Menerapkan konsep dan prosedur matematis pada ${cleanMateri} untuk menyelesaikan masalah kontekstual dan perhitungan kuantitatif secara runtut.`,
+            `3. Menganalisis keterkaitan antarrepresentasi (tabel, grafik, simbol, dan model matematis) pada materi ${cleanMateri} secara logis dan terukur.`,
+            `4. Menyusun dan mempresentasikan strategi penyelesaian masalah ${cleanMateri} beserta pembuktian/justifikasi langkahnya secara jelas dan terstruktur.`
+          ].join('\n')
+        : [
+            `1. Mengidentifikasi konsep kunci, fakta, dan informasi penting pada materi ${cleanMateri} dalam ${cleanMapel} (${cleanFase}) secara tepat dari berbagai sumber.`,
+            `2. Menganalisis permasalahan kontekstual dan data/informasi terkait ${cleanMateri} secara kritis dan sistematis melalui kerja kolaboratif.`,
+            `3. Mengevaluasi gagasan, argumen, atau alternatif solusi terkait ${cleanMateri} menggunakan kriteria yang jelas dan terukur.`,
+            `4. Merancang dan menyajikan produk, gagasan, atau laporan hasil telaah materi ${cleanMateri} secara kreatif, runtut, dan komunikatif.`
+          ].join('\n');
+
+      const praktikPedagogis = isSains
+        ? `Discovery Learning dan Inquiry-Based Learning terpadu praktik/eksperimen sederhana, diskusi kelompok kolaboratif, serta tanya jawab reflektif berbasis fenomena ${cleanMateri}.`
+        : isMatematika
+        ? `Problem-Based Learning (PBL) dan eksplorasi pola/pemodelan kontekstual dengan diskusi kelompok terstruktur serta presentasi strategi penyelesaian masalah.`
+        : `Project-Based Learning (PjBL) dan diskusi analisis kasus kontekstual pada materi ${cleanMateri}, dipadukan dengan presentasi kelompok dan umpan balik formatif.`;
+
+      const kemitraanPembelajaran = isSains
+        ? `Laboran / Kepala Laboratorium sekolah, rekan sejawat guru serumpun, serta orang tua/wali murid untuk mendukung pengamatan fenomena ${cleanMateri} di lingkungan rumah.`
+        : `Rekan sejawat guru mata pelajaran, pustakawan/pengelola sumber belajar, serta narasumber/komunitas lokal atau orang tua murid yang relevan dengan topik ${cleanMateri}.`;
+
+      const lingkunganPembelajaran = isSains
+        ? `Ruang kelas kolaboratif dan Laboratorium ${cleanMapel} (atau area observasi lingkungan sekolah) yang aman, inklusif, serta mendorong partisipasi aktif seluruh murid.`
+        : `Ruang kelas yang ditata fleksibel untuk kerja kelompok, perpustakaan/pojok baca, serta ruang belajar digital yang mendukung diskusi terbuka dan saling menghargai.`;
+
+      const pemanfaatanDigital = `Penggunaan presentasi interaktif, video animasi/simulasi fenomena ${cleanMateri}, kalkulator/spreadsheet sederhana untuk pengolahan data, serta LKPD digital atau platform berbagi hasil kerja kelompok.`;
+
+      // Menyusun aktivitas pembelajaran per pertemuan
+      const pertemuanList = [];
+      for (let i = 1; i <= pertemuanCount; i++) {
+        let memahamiText = '';
+        let mengaplikasikanText = '';
+        let merefleksikanText = '';
+
+        if (i === 1) {
+          memahamiText = `Guru membuka pembelajaran dengan salam, doa, dan latihan kesadaran penuh (mindfulness) singkat agar murid hadir utuh secara mental [Berkesadaran]. Murid mengamati fenomena kontekstual atau masalah pemantik terkait ${cleanMateri} dan membaca bahan bacaan/infografis singkat yang disiapkan [Literasi] [Bermakna], lalu mengaitkannya dengan pengalaman awal mereka.`;
+          mengaplikasikanText = `Dalam kelompok kecil, murid melakukan penyelidikan/eksplorasi terarah pada topik ${cleanMateri} menggunakan LKPD dan sumber data yang relevan [Bermakna]. Murid mencatat pengukuran, data, atau nilai kuantitatif dari aktivitas/kasus yang dianalisis, menghitung perubahan/persentase/perbandingan, serta membaca tabel atau grafik pendukung [Numerasi].`;
+          merefleksikanText = `Murid secara bergiliran menyampaikan temuan awal kelompok dan menyamakan pemahaman konsep inti ${cleanMateri} dengan bimbingan guru [Menggembirakan]. Murid menuliskan refleksi singkat mengenai bagian yang sudah dipahami, tantangan yang dihadapi, serta sikap belajar selama sesi berlangsung [Berkesadaran].`;
+        } else if (i === pertemuanCount && pertemuanCount > 1) {
+          memahamiText = `Murid mengulas kembali konsep kunci ${cleanMateri} dari pertemuan sebelumnya melalui permainan kuis singkat/peta konsep [Menggembirakan] dan menelaah studi kasus lanjutan atau artikel pendek terkait penerapan ${cleanMateri} dalam kehidupan nyata [Literasi] [Bermakna].`;
+          mengaplikasikanText = `Kelompok murid merancang dan menguji penyelesaian masalah/proyek mini berbasis ${cleanMateri}, menyusun data kuantitatif/hasil perhitungan secara sistematis [Numerasi], serta menyiapkan bahan presentasi yang argumentatif dan terstruktur [Bermakna].`;
+          merefleksikanText = `Setiap kelompok mempresentasikan hasil kerja dan saling memberikan apresiasi serta pertanyaan konstruktif dalam suasana yang suportif [Menggembirakan]. Guru dan murid menyimpulkan prinsip utama ${cleanMateri} dan merefleksikan perkembangan kemampuan berpikir serta kerja sama tim [Berkesadaran].`;
+        } else {
+          memahamiText = `Guru mengajak murid menenangkan diri sejenak dan menetapkan fokus belajar pada kelanjutan materi ${cleanMateri} [Berkesadaran]. Murid membaca teks/sumber rujukan pendalaman dan mengidentifikasi informasi penting serta hubungan antarkonsep [Literasi] [Bermakna].`;
+          mengaplikasikanText = `Murid mengerjakan latihan analisis/praktik lanjutan terkait ${cleanMateri} secara kolaboratif, melakukan perhitungan atau pengolahan data kuantitatif sesuai konteks soal/percobaan [Numerasi], serta mendiskusikan ketepatan langkah penyelesaian [Bermakna].`;
+          merefleksikanText = `Murid berbagi pengalaman belajar dengan bahasa yang antusias dan saling memberi tanggapan positif [Menggembirakan], dilanjutkan dengan refleksi diri atas ketelitian dan kemandirian selama proses belajar [Berkesadaran].`;
+        }
+
+        pertemuanList.push({
+          pertemuanKe: `Pertemuan ${i}`,
+          memahami: memahamiText,
+          mengaplikasikan: mengaplikasikanText,
+          merefleksikan: merefleksikanText,
+        });
+      }
+
+      const asesmen = {
+        formatifAwal: `Pertanyaan pemantik lisan dan kuis diagnostik singkat (3–5 soal) di awal pembelajaran untuk memetakan pengetahuan awal murid tentang ${cleanMateri}, kesiapan prasyarat, serta miskonsepsi yang mungkin muncul.`,
+        formatifProses: `Observasi keaktifan diskusi dan keterampilan proses/praktik pada materi ${cleanMateri}, penilaian diri (self-assessment) terkait kemandirian dan ketelitian, serta penilaian antarteman (peer-assessment) atas kontribusi dalam kerja kelompok.`,
+        sumatifAkhir: `Tes evaluasi akhir pemahaman konsep ${cleanMateri} yang memuat soal berbasis literasi (analisis teks/fenomena/kasus) dan numerasi (interpretasi tabel/grafik/perhitungan data), rubrik penilaian produk/presentasi, serta Kriteria Ketercapaian Tujuan Pembelajaran (KKTP) berbasis interval kriteria (minimal mencapai kategori Paham/Cakap dengan ketuntasan ≥ 75%).`,
+      };
+
+      return {
+        kesiapanMurid,
+        karakteristikMapel,
+        selectedDpl,
+        tujuanPembelajaran,
+        praktikPedagogis,
+        kemitraanPembelajaran,
+        lingkunganPembelajaran,
+        pemanfaatanDigital,
+        pertemuanList,
+        asesmen,
+      };
+    }
+
+    /**
+     * Memanggil Gemini API untuk menghasilkan Rencana Pembelajaran Mendalam secara dinamis.
+     * Menggunakan endpoint generateContent dengan schema JSON terstruktur.
+     */
+    async function generatePlanWithGeminiAPI({ apiKey, mapel, faseKelas, materi, jumlahPertemuan, alokasiWaktu }) {
+      const parsedCount = parseInt(jumlahPertemuan, 10);
+      const pertemuanCount = !isNaN(parsedCount) && parsedCount > 0 ? Math.min(parsedCount, 6) : 2;
+
+      const systemPrompt = `Anda adalah pakar kurikulum dan perencanaan pembelajaran mendalam (Deep Learning) Kurikulum Merdeka di Indonesia.
+Tugas Anda adalah menyusun komponen Rencana Pembelajaran Mendalam secara sistematis, kontekstual, dan sesuai standar Kurikulum Merdeka berdasarkan identitas dan materi yang diberikan guru.
+Khusus untuk tujuanPembelajaran: susun dalam bentuk daftar bernomor (1., 2., 3., 4.) yang spesifik, terukur, memuat kompetensi + konten + konteks/variasi, dan menggunakan kata kerja operasional Taksonomi Bloom yang jelas (misalnya: Mengidentifikasi, Menjelaskan, Menganalisis, Mengevaluasi, Merancang, Menyajikan). Pisahkan setiap butir tujuan pembelajaran dengan baris baru (\\n).
+Wajib menyertakan label tag secara eksplisit pada bagian aktivitas pembelajaran:
+- [Berkesadaran]
+- [Bermakna]
+- [Menggembirakan]
+- [Literasi]
+- [Numerasi]
+Pastikan aktivitas Memahami mencakup literasi & konsep dasar, Mengaplikasikan mencakup praktik/pemecahan masalah & numerasi, dan Merefleksikan mencakup refleksi diri, penyamaan persepsi, dan kesimpulan.`;
+
+      const userPrompt = `Buatkan rencana pembelajaran mendalam untuk:
+- Mata Pelajaran: ${mapel}
+- Fase / Kelas / Semester: ${faseKelas}
+- Materi Pokok: ${materi}
+- Jumlah Pertemuan: ${pertemuanCount} Pertemuan
+- Alokasi Waktu per Pertemuan: ${alokasiWaktu}
+
+Kembalikan hasil dalam format JSON yang sesuai dengan skema yang diminta.`;
+
+      const responseSchema = {
+        type: "OBJECT",
+        properties: {
+          kesiapanMurid: { type: "STRING" },
+          karakteristikMapel: { type: "STRING" },
+          dplIds: {
+            type: "ARRAY",
+            items: { type: "STRING" },
+            description: "Array ID dimensi yang relevan dari: dpl1, dpl2, dpl3, dpl4, dpl5, dpl6, dpl7, dpl8"
+          },
+          tujuanPembelajaran: { type: "STRING" },
+          praktikPedagogis: { type: "STRING" },
+          kemitraanPembelajaran: { type: "STRING" },
+          lingkunganPembelajaran: { type: "STRING" },
+          pemanfaatanDigital: { type: "STRING" },
+          pertemuanList: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                pertemuanKe: { type: "STRING" },
+                memahami: { type: "STRING" },
+                mengaplikasikan: { type: "STRING" },
+                merefleksikan: { type: "STRING" }
+              },
+              required: ["pertemuanKe", "memahami", "mengaplikasikan", "merefleksikan"]
+            }
+          },
+          asesmen: {
+            type: "OBJECT",
+            properties: {
+              formatifAwal: { type: "STRING" },
+              formatifProses: { type: "STRING" },
+              sumatifAkhir: { type: "STRING" }
+            },
+            required: ["formatifAwal", "formatifProses", "sumatifAkhir"]
+          }
+        },
+        required: [
+          "kesiapanMurid",
+          "karakteristikMapel",
+          "dplIds",
+          "tujuanPembelajaran",
+          "praktikPedagogis",
+          "kemitraanPembelajaran",
+          "lingkunganPembelajaran",
+          "pemanfaatanDigital",
+          "pertemuanList",
+          "asesmen"
+        ]
+      };
+
+      const keyToUse = (apiKey || '').trim();
+      const modelCandidates = ['gemini-3.5-flash'];
+
+      // Timeout 25 detik per request agar tidak prematur abort saat respons AI memakan waktu lebih lama
+      const fetchWithTimeout = async (targetUrl, options, timeoutMs = 25000) => {
+        const controller = new AbortController();
+        const timerId = setTimeout(() => {
+          controller.abort(new Error('Permintaan Gemini API melebihi batas waktu tunggu (25 detik).'));
+        }, timeoutMs);
+        try {
+          return await fetch(targetUrl, {
+            ...options,
+            signal: controller.signal,
+          });
+        } finally {
+          clearTimeout(timerId);
+        }
+      };
+
+      let lastError = null;
+      const delays = [1200, 2500];
+
+      for (const modelName of modelCandidates) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(keyToUse)}`;
+
+        const payload = {
+          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema,
+            temperature: 0.5,
+            maxOutputTokens: 2048
+          }
+        };
+
+        for (let attempt = 0; attempt <= delays.length; attempt++) {
+          try {
+            const res = await fetchWithTimeout(
+              url,
+              {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              },
+              25000
+            );
+
+            if (!res.ok) {
+              const errText = await res.text();
+              let friendlyMsg = `HTTP ${res.status} (${modelName})`;
+              let isHighDemand = res.status === 429 || res.status === 503;
+              try {
+                const parsedErr = JSON.parse(errText);
+                const apiReason = parsedErr?.error?.details?.[0]?.reason;
+                const apiMessage = parsedErr?.error?.message;
+                if (apiReason === 'API_KEY_INVALID' || /api key not valid/i.test(apiMessage || '')) {
+                  friendlyMsg = 'API Key tidak valid. Periksa kembali penulisan API Key dari Google AI Studio.';
+                  isHighDemand = false;
+                } else if (/high demand|overloaded|try again later/i.test(apiMessage || '')) {
+                  friendlyMsg = `Server model ${modelName} sedang mengalami lonjakan permintaan sementara. Coba lagi beberapa saat.`;
+                  isHighDemand = true;
+                } else if (apiMessage) {
+                  friendlyMsg = `${apiMessage} (${modelName})`;
+                }
+              } catch (_) {
+                friendlyMsg = `HTTP ${res.status} (${modelName}): ${errText.slice(0, 180)}`;
+              }
+              const errObj = new Error(friendlyMsg);
+              errObj.isHighDemand = isHighDemand;
+              throw errObj;
+            }
+
+            const data = await res.json();
+            const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!rawJson) {
+              throw new Error(`Respons AI (${modelName}) kosong atau tidak sesuai format.`);
+            }
+
+            const parsed = JSON.parse(rawJson);
+            const selectedDpl = {
+              dpl1: false,
+              dpl2: false,
+              dpl3: false,
+              dpl4: false,
+              dpl5: false,
+              dpl6: false,
+              dpl7: false,
+              dpl8: false,
+            };
+
+            if (Array.isArray(parsed.dplIds)) {
+              parsed.dplIds.forEach((id) => {
+                const normalized = String(id).toLowerCase().trim();
+                if (Object.prototype.hasOwnProperty.call(selectedDpl, normalized)) {
+                  selectedDpl[normalized] = true;
+                }
+              });
+            }
+
+            // Pastikan minimal ada 2 dimensi terpilih
+            if (!Object.values(selectedDpl).some(Boolean)) {
+              selectedDpl.dpl3 = true;
+              selectedDpl.dpl5 = true;
+              selectedDpl.dpl8 = true;
+            }
+
+            return {
+              kesiapanMurid: parsed.kesiapanMurid || '',
+              karakteristikMapel: parsed.karakteristikMapel || '',
+              selectedDpl,
+              tujuanPembelajaran: parsed.tujuanPembelajaran || '',
+              praktikPedagogis: parsed.praktikPedagogis || '',
+              kemitraanPembelajaran: parsed.kemitraanPembelajaran || '',
+              lingkunganPembelajaran: parsed.lingkunganPembelajaran || '',
+              pemanfaatanDigital: parsed.pemanfaatanDigital || '',
+              pertemuanList: Array.isArray(parsed.pertemuanList) && parsed.pertemuanList.length > 0
+                ? parsed.pertemuanList
+                : generateSmartPlanLocal({ mapel, faseKelas, materi, jumlahPertemuan }).pertemuanList,
+              asesmen: {
+                formatifAwal: parsed.asesmen?.formatifAwal || '',
+                formatifProses: parsed.asesmen?.formatifProses || '',
+                sumatifAkhir: parsed.asesmen?.sumatifAkhir || '',
+              }
+            };
+          } catch (err) {
+            const reasonText =
+              err?.cause?.message ||
+              (err?.name === 'AbortError'
+                ? 'Koneksi terputus karena batas waktu tunggu habis.'
+                : err?.message || 'Gagal terhubung ke layanan AI.');
+            lastError = new Error(reasonText);
+            if (attempt < delays.length) {
+              const waitTime = err?.isHighDemand ? delays[attempt] * 1.5 : delays[attempt];
+              await new Promise((resolve) => setTimeout(resolve, waitTime));
+            }
+          }
+        }
+      }
+
+      throw lastError || new Error('Gagal terhubung ke layanan AI.');
+    }
+
+    function App() {
+      // State Identitas (Input Manual Guru)
+      const [identitas, setIdentitas] = useState({
+        namaGuru: 'Baharuddin S.Pd.',
+        nipGuru: '',
+        namaSekolah: 'SMAN 9 Jeneponto',
+        mapel: 'Kimia',
+        tahunPelajaran: '2025/2026',
+        faseKelas: 'F / XI / 1',
+        jumlahPertemuan: '2 Pertemuan',
+        alokasiWaktu: '2 x 45 menit',
+        materiPokok: 'Laju Reaksi dan Faktor-Faktor yang Mempengaruhinya',
+        kotaTanggal: 'Jeneponto, ... 2026',
+        namaKepsek: '',
+        nipKepsek: '',
+      });
+
+      const [apiKey, setApiKey] = useState('');
+      const [showApiKeyInput, setShowApiKeyInput] = useState(false);
+      const [isGenerating, setIsGenerating] = useState(false);
+      const [statusBanner, setStatusBanner] = useState(null);
+      const [copyFeedback, setCopyFeedback] = useState('');
+      const [showTagsInPrint, setShowTagsInPrint] = useState(true);
+
+      const [plan, setPlan] = useState(() =>
+        generateSmartPlanLocal({
+          mapel: 'Kimia',
+          faseKelas: 'F / XI / 1',
+          materi: 'Laju Reaksi dan Faktor-Faktor yang Mempengaruhinya',
+          jumlahPertemuan: '2 Pertemuan',
+        })
+      );
+
+      const documentRef = useRef(null);
+
+      const handleIdentitasChange = (field, value) => {
+        setIdentitas((prev) => ({ ...prev, [field]: value }));
+      };
+
+      const handlePlanFieldChange = (field, value) => {
+        setPlan((prev) => ({ ...prev, [field]: value }));
+      };
+
+      const toggleDpl = (id) => {
+        setPlan((prev) => ({
+          ...prev,
+          selectedDpl: {
+            ...prev.selectedDpl,
+            [id]: !prev.selectedDpl[id],
+          },
+        }));
+      };
+
+      const handlePertemuanChange = (index, field, value) => {
+        setPlan((prev) => {
+          const updated = prev.pertemuanList.map((item, idx) =>
+            idx === index ? { ...item, [field]: value } : item
+          );
+          return { ...prev, pertemuanList: updated };
+        });
+      };
+
+      const addPertemuan = () => {
+        setPlan((prev) => {
+          const nextNum = prev.pertemuanList.length + 1;
+          const cleanMateri = (identitas.materiPokok || 'Materi Pokok').trim();
+          return {
+            ...prev,
+            pertemuanList: [
+              ...prev.pertemuanList,
+              {
+                pertemuanKe: `Pertemuan ${nextNum}`,
+                memahami: `Murid mengulas kembali konsep ${cleanMateri} dengan latihan kesadaran penuh [Berkesadaran] dan membaca sumber/studi kasus singkat [Literasi] [Bermakna].`,
+                mengaplikasikan: `Murid berkolaborasi memecahkan masalah atau melakukan praktik lanjutan terkait ${cleanMateri}, mengolah data/perhitungan kuantitatif [Numerasi], dan menyusun kesimpulan [Bermakna].`,
+                merefleksikan: `Murid mempresentasikan hasil dan saling mengapresiasi dengan antusias [Menggembirakan] serta melakukan refleksi diri atas proses belajar [Berkesadaran].`,
+              },
+            ],
+          };
+        });
+      };
+
+      const removePertemuan = (index) => {
+        setPlan((prev) => {
+          if (prev.pertemuanList.length <= 1) return prev;
+          const filtered = prev.pertemuanList
+            .filter((_, idx) => idx !== index)
+            .map((item, idx) => ({
+              ...item,
+              pertemuanKe: `Pertemuan ${idx + 1}`,
+            }));
+          return { ...prev, pertemuanList: filtered };
+        });
+      };
+
+      const handleAsesmenChange = (field, value) => {
+        setPlan((prev) => ({
+          ...prev,
+          asesmen: {
+            ...prev.asesmen,
+            [field]: value,
+          },
+        }));
+      };
+
+      const handleGenerateAI = async () => {
+        if (!identitas.materiPokok.trim()) {
+          setStatusBanner({
+            type: 'warning',
+            message: 'Silakan isi terlebih dahulu "Materi Pokok yang Akan Diajarkan" sebagai dasar penyusunan AI.',
+          });
+          return;
+        }
+
+        setIsGenerating(true);
+        setStatusBanner(null);
+
+        const inputPayload = {
+          apiKey,
+          mapel: identitas.mapel,
+          faseKelas: identitas.faseKelas,
+          materi: identitas.materiPokok,
+          jumlahPertemuan: identitas.jumlahPertemuan,
+          alokasiWaktu: identitas.alokasiWaktu,
+        };
+
+        if (apiKey.trim()) {
+          try {
+            const aiResult = await generatePlanWithGeminiAPI(inputPayload);
+            setPlan(aiResult);
+            setStatusBanner({
+              type: 'success',
+              message: 'Perencanaan pembelajaran mendalam berhasil disusun otomatis menggunakan Gemini API.',
+            });
+          } catch (error) {
+            const fallbackResult = generateSmartPlanLocal(inputPayload);
+            setPlan(fallbackResult);
+            setStatusBanner({
+              type: 'warning',
+              message: `Koneksi Gemini API belum berhasil (${error.message}). Dokumen otomatis disusun menggunakan Engine Cerdas Bawaan.`,
+            });
+          } finally {
+            setIsGenerating(false);
+          }
+        } else {
+          await new Promise((resolve) => setTimeout(resolve, 450));
+          const localResult = generateSmartPlanLocal(inputPayload);
+          setPlan(localResult);
+          setIsGenerating(false);
+          setStatusBanner({
+            type: 'info',
+            message: 'Perencanaan pembelajaran mendalam disusun otomatis menggunakan Engine Cerdas Bawaan (tanpa API Key). Anda dapat menyunting langsung setiap bagian.',
+          });
+        }
+      };
+
+      // Cetak / Simpan PDF (dengan fallback cetak jendela baru jika iframe memblokir window.print)
+      const handlePrintPDF = () => {
+        try {
+          if (window.self !== window.top) {
+            const docEl = documentRef.current;
+            if (docEl) {
+              const printWin = window.open('', '_blank', 'width=900,height=700');
+              if (printWin) {
+                const tagStyle = !showTagsInPrint ? '.dl-tag { display: none !important; }' : '';
+                printWin.document.open();
+                printWin.document.write(`
+                  <!DOCTYPE html>
+                  <html lang="id">
+                  <head>
+                    <meta charset="UTF-8" />
+                    <title>Rencana Pembelajaran Mendalam</title>
+                    <style>
+                      @page { size: A4 portrait; margin: 12mm 14mm; }
+                      body {
+                        font-family: "Times New Roman", Times, Arial, serif;
+                        font-size: 10.5pt;
+                        line-height: 1.35;
+                        color: #111827;
+                        margin: 0;
+                        padding: 0;
+                      }
+                      table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+                      th, td { border: 1px solid #111827; padding: 4px 7px; vertical-align: top; }
+                      .identitas-table th, .identitas-table td { padding: 2px 7px; line-height: 1.25; }
+                      .doc-section-header { background-color: #F3F4F6; font-weight: 700; text-transform: uppercase; text-align: left; }
+                      .dl-tag {
+                        display: inline-block;
+                        font-family: Arial, sans-serif;
+                        font-size: 9pt;
+                        font-weight: 600;
+                        padding: 1px 5px;
+                        border-radius: 3px;
+                        border: 1px solid #cbd5e1;
+                        background: #f8fafc;
+                        margin-right: 3px;
+                      }
+                      ${tagStyle}
+                      .grid-dpl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+                      .dpl-box { border: 1px solid #94a3b8; padding: 4px 6px; font-size: 9.5pt; line-height: 1.3; background: #ffffff; }
+                      .sig-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 16px; page-break-inside: avoid; break-inside: avoid; }
+                      .sig-col { text-align: center; }
+                      .sig-space { height: 56px; }
+                      .text-center { text-align: center; }
+                      .text-justify { text-align: justify; }
+                      .font-bold { font-weight: 700; }
+                      .font-semibold { font-weight: 600; }
+                      .underline { text-decoration: underline; }
+                      .mt-1 { margin-top: 4px; }
+                      .mb-4 { margin-bottom: 14px; }
+                      .mb-6 { margin-bottom: 18px; }
+                      .pl-4 { padding-left: 14px; }
+                      .bg-\\[\\#F3F4F6\\] { background-color: #F3F4F6; }
+                    </style>
+                  </head>
+                  <body>
+                    ${docEl.innerHTML}
+                  </body>
+                  </html>
+                `);
+                printWin.document.close();
+                printWin.focus();
+                setTimeout(() => {
+                  printWin.print();
+                }, 250);
+                return;
+              }
+            }
+          }
+          window.print();
+        } catch (err) {
+          window.print();
+        }
+      };
+
+      // Mengunduh dokumen langsung dalam bentuk file Word (.doc) dengan tata letak tabel yang presisi
+      const handleDownloadWord = () => {
+        if (!documentRef.current) return;
+        try {
+          const cleanMateri = (identitas.materiPokok || 'Rencana_Pembelajaran_Mendalam')
+            .replace(/[^a-zA-Z0-9\s_-]/g, '')
+            .trim()
+            .replace(/\s+/g, '_');
+          const fileName = `RPM_${cleanMateri || 'Kurikulum_Merdeka'}.doc`;
+
+          const tagCss = !showTagsInPrint ? '.dl-tag { display: none !important; }' : '';
+
+          // Membangun grid 4 kolom x 2 baris Dimensi Profil Lulusan menggunakan tabel agar rapi di MS Word
+          const dplRowsHtml = [0, 4]
+            .map((startIdx) => {
+              const cells = DPL_LIST.slice(startIdx, startIdx + 4)
+                .map((dpl) => {
+                  const checked = Boolean(plan.selectedDpl[dpl.id]);
+                  return `
+                    <td style="width:25%;border:1px solid #94a3b8;padding:4pt 5pt;font-size:9.5pt;line-height:1.3;vertical-align:top;">
+                      <strong>[${checked ? '&radic;' : '&nbsp;'}]</strong>
+                      <strong>${dpl.code}:</strong> ${dpl.label}
+                    </td>
+                  `;
+                })
+                .join('');
+              return `<tr>${cells}</tr>`;
+            })
+            .join('');
+
+          const dplTableWordHtml = `
+            <table style="width:100%;border-collapse:collapse;margin:0;">
+              <tbody>${dplRowsHtml}</tbody>
+            </table>
+          `;
+
+          // Menyusun kloning dokumen khusus Word agar DPL & tanda tangan memakai tabel 2 kolom yang tidak bersusun
+          const clone = documentRef.current.cloneNode(true);
+
+          // Merapikan Tujuan Pembelajaran di Word dengan tabel penomoran hanging indent agar persis pengetikan Word
+          const tpItems = parseNumberedTP(plan.tujuanPembelajaran);
+          const tpContainer = clone.querySelector('[data-word-tp-container="true"]');
+          if (tpContainer && tpItems.length > 0) {
+            const tpRows = tpItems
+              .map(
+                (tp) => `
+                  <tr>
+                    <td style="border:none;padding:1pt 4pt 2pt 0;width:18pt;vertical-align:top;font-weight:bold;">${tp.num}</td>
+                    <td style="border:none;padding:1pt 0 2pt 0;vertical-align:top;text-align:justify;">${tp.text}</td>
+                  </tr>
+                `
+              )
+              .join('');
+            tpContainer.innerHTML = `<table style="width:100%;border:none;border-collapse:collapse;margin:0;"><tbody>${tpRows}</tbody></table>`;
+          }
+
+          const dplContainer = clone.querySelector('[data-word-dpl-container="true"]');
+          if (dplContainer) {
+            dplContainer.innerHTML = dplTableWordHtml;
+          }
+
+          // Merapikan Pengalaman Belajar & Aktivitas Pembelajaran di Word menggunakan tabel bullet berurutan
+          const expContainers = clone.querySelectorAll('[data-word-exp-container="true"]');
+          expContainers.forEach((expEl) => {
+            const rawExp = expEl.getAttribute('data-raw-exp') || '';
+            const bullets = parseActivityBullets(rawExp);
+            if (bullets.length > 0) {
+              const expRows = bullets
+                .map(
+                  (bText) => `
+                    <tr>
+                      <td style="border:none;padding:1pt 4pt 2pt 0;width:12pt;vertical-align:top;font-weight:bold;">&bull;</td>
+                      <td style="border:none;padding:1pt 0 2pt 0;vertical-align:top;text-align:justify;">${formatTaggedHtmlForWord(bText)}</td>
+                    </tr>
+                  `
+                )
+                .join('');
+              expEl.innerHTML = `<table style="width:100%;border:none;border-collapse:collapse;margin:0;"><tbody>${expRows}</tbody></table>`;
+            }
+          });
+
+          const sigContainer = clone.querySelector('[data-word-sig-container="true"]');
+          if (sigContainer) {
+            sigContainer.innerHTML = `
+              <table style="width:100%;border:none;border-collapse:collapse;margin-top:12pt;font-size:10.5pt;">
+                <tr>
+                  <td style="width:50%;border:none;text-align:center;vertical-align:top;padding:1pt 8pt;">
+                    <div style="height:12pt;">&nbsp;</div>
+                    <div>Mengetahui,</div>
+                    <div style="font-weight:bold;">Kepala Sekolah</div>
+                    <div style="height:44pt;">&nbsp;</div>
+                    <div style="font-weight:bold;text-decoration:underline;">${displayNamaKepsek}</div>
+                    ${identitas.nipKepsek.trim() ? `<div style="font-size:10pt;margin-top:1pt;">NIP. ${identitas.nipKepsek.trim()}</div>` : ''}
+                  </td>
+                  <td style="width:50%;border:none;text-align:center;vertical-align:top;padding:1pt 8pt;">
+                    <div>${displayKotaTanggal}</div>
+                    <div style="height:12pt;">&nbsp;</div>
+                    <div style="font-weight:bold;">Guru Mata Pelajaran</div>
+                    <div style="height:44pt;">&nbsp;</div>
+                    <div style="font-weight:bold;text-decoration:underline;">${displayNamaGuru}</div>
+                    ${identitas.nipGuru.trim() ? `<div style="font-size:10pt;margin-top:1pt;">NIP. ${identitas.nipGuru.trim()}</div>` : ''}
+                  </td>
+                </tr>
+              </table>
+            `;
+          }
+
+          const wordHtml = `
+            <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                  xmlns:w="urn:schemas-microsoft-com:office:word"
+                  xmlns="http://www.w3.org/TR/REC-html40">
+            <head>
+              <meta charset="utf-8" />
+              <title>Rencana Pembelajaran Mendalam</title>
+              <style>
+                @page { size: A4 portrait; margin: 1.2cm 1.4cm; }
+                body {
+                  font-family: "Times New Roman", Times, Arial, serif;
+                  font-size: 10.5pt;
+                  line-height: 1.35;
+                  color: #111827;
+                }
+                table { width: 100%; border-collapse: collapse; margin-bottom: 10pt; }
+                th, td { border: 1px solid #111827; padding: 4pt 6pt; vertical-align: top; }
+                .identitas-table th, .identitas-table td { padding: 2pt 6pt; line-height: 1.25; }
+                .doc-section-header { background-color: #F3F4F6; font-weight: bold; text-transform: uppercase; text-align: left; }
+                .dl-tag {
+                  display: inline-block;
+                  font-family: Arial, sans-serif;
+                  font-size: 9pt;
+                  font-weight: bold;
+                  padding: 1pt 4pt;
+                  border: 1px solid #cbd5e1;
+                  background-color: #f8fafc;
+                }
+                ${tagCss}
+                .text-center { text-align: center; }
+                .text-justify { text-align: justify; }
+                .font-bold { font-weight: bold; }
+                .font-semibold { font-weight: bold; }
+                .underline { text-decoration: underline; }
+              </style>
+            </head>
+            <body>
+              ${clone.innerHTML}
+            </body>
+            </html>
+          `;
+
+          const blob = new Blob(['\ufeff', wordHtml], {
+            type: 'application/msword;charset=utf-8',
+          });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = fileName;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+          setCopyFeedback(`File Word "${fileName}" berhasil diunduh.`);
+          setTimeout(() => setCopyFeedback(''), 4000);
+        } catch (err) {
+          setCopyFeedback('Gagal mengunduh file Word. Silakan gunakan tombol Salin ke Word atau Cetak / Simpan PDF.');
+          setTimeout(() => setCopyFeedback(''), 4000);
+        }
+      };
+
+      // Salin ke Word (menyalin HTML terformat ke clipboard agar bisa langsung di-paste ke Microsoft Word / Google Docs)
+      const handleCopyToWord = async () => {
+        if (!documentRef.current) return;
+        try {
+          const htmlContent = `
+            <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                  xmlns:w="urn:schemas-microsoft-com:office:word"
+                  xmlns="http://www.w3.org/TR/REC-html40">
+            <head><meta charset="utf-8"><title>Rencana Pembelajaran Mendalam</title></head>
+            <body style="font-family:'Times New Roman',Times,serif;font-size:11pt;color:#111827;">
+              ${documentRef.current.innerHTML}
+            </body>
+            </html>
+          `;
+
+          if (navigator.clipboard && window.ClipboardItem) {
+            const blobHtml = new Blob([htmlContent], { type: 'text/html' });
+            const blobText = new Blob([documentRef.current.innerText], { type: 'text/plain' });
+            const clipboardItem = new ClipboardItem({
+              'text/html': blobHtml,
+              'text/plain': blobText,
+            });
+            await navigator.clipboard.write([clipboardItem]);
+            setCopyFeedback('Tersalin ke clipboard! Tempel (Ctrl+V / Cmd+V) langsung ke Microsoft Word.');
+          } else {
+            // Fallback teks biasa
+            await navigator.clipboard.writeText(documentRef.current.innerText);
+            setCopyFeedback('Teks dokumen tersalin ke clipboard.');
+          }
+        } catch (err) {
+          // Fallback seleksi manual jika clipboard API diblokir
+          try {
+            const range = document.createRange();
+            range.selectNode(documentRef.current);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            document.execCommand('copy');
+            selection.removeAllRanges();
+            setCopyFeedback('Dokumen tersalin! Tempel langsung ke Microsoft Word.');
+          } catch (fallbackErr) {
+            setCopyFeedback('Gunakan fitur Cetak / Simpan PDF atau pilih teks pada pratinjau untuk menyalin.');
+          }
+        }
+
+        setTimeout(() => setCopyFeedback(''), 4000);
+      };
+
+      // Nilai tampilan tanda tangan (otomatis terisi atau titik-titik jika kosong)
+      const displayNamaKepsek = identitas.namaKepsek.trim() ? identitas.namaKepsek.trim() : '........................................';
+      const displayNamaGuru = identitas.namaGuru.trim() ? identitas.namaGuru.trim() : '........................................';
+      const displayKotaTanggal = identitas.kotaTanggal.trim() ? identitas.kotaTanggal.trim() : '......................., .............. 2026';
+
+      return (
+        <div className="min-h-screen flex flex-col bg-slate-100">
+          {/* Header Aplikasi Utama (Tidak ikut tercetak) */}
+          <header className="no-print bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+            <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+              <div className="flex items-start sm:items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-emerald-700 text-white flex items-center justify-center font-bold text-lg shrink-0 shadow-xs">
+                  PM
+                </div>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h1 className="text-base sm:text-lg font-bold text-slate-900 leading-tight">
+                      Generator Perencanaan Pembelajaran Mendalam (Kurikulum Merdeka)
+                    </h1>
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      Deep Learning • Split View
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Input manual identitas &amp; penyusunan otomatis berbasis AI dengan pratinjau dokumen formal siap cetak
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowApiKeyInput((prev) => !prev)}
+                  className="px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer"
+                >
+                  {showApiKeyInput ? 'Sembunyikan API Key' : 'Pengaturan API Key AI'}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCopyToWord}
+                  className="px-3.5 py-2 text-xs font-semibold rounded-lg border border-blue-700 bg-blue-50 text-blue-800 hover:bg-blue-100 transition cursor-pointer"
+                >
+                  Salin ke Word
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDownloadWord}
+                  className="px-3.5 py-2 text-xs font-semibold rounded-lg bg-blue-700 text-white hover:bg-blue-800 transition shadow-xs cursor-pointer"
+                >
+                  Unduh Word (.doc)
+                </button>
+                <button
+                  type="button"
+                  onClick={handlePrintPDF}
+                  className="px-4 py-2 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition shadow-xs cursor-pointer"
+                >
+                  Cetak / Simpan PDF
+                </button>
+              </div>
+            </div>
+
+            {/* Baris input API Key opsional */}
+            {showApiKeyInput && (
+              <div className="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 py-2.5">
+                <div className="max-w-[1600px] mx-auto flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                  <label htmlFor="gemini-api-key" className="text-xs font-semibold text-slate-700 shrink-0">
+                    Gemini API Key (v3.5 / Opsional):
+                  </label>
+                  <input
+                    id="gemini-api-key"
+                    type="password"
+                    value={apiKey}
+                    onChange={(e) => setApiKey(e.target.value)}
+                    placeholder="Masukkan Gemini API Key (versi 3.5) atau kosongkan untuk memakai Engine Cerdas Bawaan..."
+                    className="flex-1 text-xs px-3 py-1.5 rounded-md border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                  />
+                  <span className="text-[11px] text-slate-500">
+                    Pastikan API Key valid &amp; aktif di Google AI Studio (kosongkan untuk Engine Cerdas Bawaan).
+                  </span>
+                </div>
+              </div>
+            )}
+
+            {/* Notifikasi salin ke Word */}
+            {copyFeedback && (
+              <div className="bg-emerald-700 text-white text-xs font-medium px-4 py-2 text-center">
+                {copyFeedback}
+              </div>
+            )}
+          </header>
+
+          {/* Konten Utama Split View */}
+          <main className="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-5 grid grid-cols-1 xl:grid-cols-12 gap-5 items-start print-full-width">
+            {/* PANEL KIRI: Form Input & Kontrol AI (5 kolom di layar XL) */}
+            <section className="no-print xl:col-span-5 bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+              <div className="bg-slate-50 border-b border-slate-200 px-4 py-3 flex items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-sm font-bold text-slate-800">Panel Input &amp; Kontrol AI</h2>
+                  <p className="text-[11px] text-slate-500">Lengkapi identitas lalu klik Generate Otomatis dengan AI</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleGenerateAI}
+                  disabled={isGenerating}
+                  className="px-3.5 py-2 text-xs font-semibold rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 disabled:opacity-60 transition shadow-xs shrink-0 cursor-pointer"
+                >
+                  {isGenerating ? 'Menyusun...' : 'Generate Otomatis dengan AI'}
+                </button>
+              </div>
+
+              <div className="p-4 space-y-5 max-h-[calc(100vh-140px)] overflow-y-auto">
+                {statusBanner && (
+                  <div
+                    className={`p-3 rounded-lg text-xs border ${
+                      statusBanner.type === 'success'
+                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                        : statusBanner.type === 'warning'
+                        ? 'bg-amber-50 text-amber-800 border-amber-200'
+                        : 'bg-blue-50 text-blue-800 border-blue-200'
+                    }`}
+                  >
+                    {statusBanner.message}
+                  </div>
+                )}
+
+                {/* A. BAGIAN IDENTITAS */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-800">
+                      A. Bagian Identitas (Input Manual)
+                    </h3>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1">
+                        Nama Penyusun / Guru
+                      </label>
+                      <input
+                        type="text"
+                        value={identitas.namaGuru}
+                        onChange={(e) => handleIdentitasChange('namaGuru', e.target.value)}
+                        placeholder="contoh: Baharuddin S.Pd."
+                        className="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1">
+                        NIP / NUPTK Guru (Opsional)
+                      </label>
+                      <input
+                        type="text"
+                        value={identitas.nipGuru}
+                        onChange={(e) => handleIdentitasChange('nipGuru', e.target.value)}
+                        placeholder="NIP / NUPTK (opsional)"
+                        className="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1">
+                        Nama Sekolah
+                      </label>
+                      <input
+                        type="text"
+                        value={identitas.namaSekolah}
+                        onChange={(e) => handleIdentitasChange('namaSekolah', e.target.value)}
+                        placeholder="contoh: SMAN 9 Jeneponto"
+                        className="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1">
+                        Mata Pelajaran
+                      </label>
+                      <input
+                        type="text"
+                        value={identitas.mapel}
+                        onChange={(e) => handleIdentitasChange('mapel', e.target.value)}
+                        placeholder="contoh: Kimia"
+                        className="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1">
+                        Tahun Pelajaran
+                      </label>
+                      <input
+                        type="text"
+                        value={identitas.tahunPelajaran}
+                        onChange={(e) => handleIdentitasChange('tahunPelajaran', e.target.value)}
+                        placeholder="contoh: 2025/2026"
+                        className="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1">
+                        Fase / Kelas / Semester
+                      </label>
+                      <input
+                        type="text"
+                        value={identitas.faseKelas}
+                        onChange={(e) => handleIdentitasChange('faseKelas', e.target.value)}
+                        placeholder="contoh: F / XI / 1"
+                        className="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1">
+                        Jumlah Pertemuan
+                      </label>
+                      <input
+                        type="text"
+                        value={identitas.jumlahPertemuan}
+                        onChange={(e) => handleIdentitasChange('jumlahPertemuan', e.target.value)}
+                        placeholder="contoh: 2 Pertemuan"
+                        className="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1">
+                        Alokasi Waktu per Pertemuan
+                      </label>
+                      <input
+                        type="text"
+                        value={identitas.alokasiWaktu}
+                        onChange={(e) => handleIdentitasChange('alokasiWaktu', e.target.value)}
+                        placeholder="contoh: 2 x 45 menit"
+                        className="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-800 mb-1">
+                      Materi Pokok yang Akan Diajarkan <span className="text-rose-600">*</span>
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={identitas.materiPokok}
+                      onChange={(e) => handleIdentitasChange('materiPokok', e.target.value)}
+                      placeholder="Masukkan materi pokok utama sebagai dasar pemicu AI..."
+                      className="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1">
+                        Kota &amp; Tanggal Pengesahan
+                      </label>
+                      <input
+                        type="text"
+                        value={identitas.kotaTanggal}
+                        onChange={(e) => handleIdentitasChange('kotaTanggal', e.target.value)}
+                        placeholder="contoh: Jeneponto, ... 2026"
+                        className="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1">
+                        Nama Kepala Sekolah
+                      </label>
+                      <input
+                        type="text"
+                        value={identitas.namaKepsek}
+                        onChange={(e) => handleIdentitasChange('namaKepsek', e.target.value)}
+                        placeholder="Nama Kepala Sekolah"
+                        className="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1">
+                        NIP Kepala Sekolah (Opsional)
+                      </label>
+                      <input
+                        type="text"
+                        value={identitas.nipKepsek}
+                        onChange={(e) => handleIdentitasChange('nipKepsek', e.target.value)}
+                        placeholder="NIP Kepala Sekolah (opsional)"
+                        className="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* D. PENGALAMAN BELAJAR */}
+                <div className="space-y-3 pt-2 border-t border-slate-200">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                      D. Pengalaman Belajar per Pertemuan
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={addPertemuan}
+                      className="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 cursor-pointer"
+                    >
+                      + Tambah Pertemuan
+                    </button>
+                  </div>
+
+                  {plan.pertemuanList.map((item, idx) => (
+                    <div key={idx} className="p-3 rounded-lg border border-slate-200 bg-slate-50/70 space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold text-slate-800">{item.pertemuanKe}</span>
+                        {plan.pertemuanList.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() => removePertemuan(idx)}
+                            className="text-[11px] text-rose-600 hover:underline cursor-pointer"
+                          >
+                            Hapus
+                          </button>
+                        )}
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-medium text-slate-600 mb-0.5">Memahami</label>
+                        <textarea
+                          rows={2}
+                          value={item.memahami}
+                          onChange={(e) => handlePertemuanChange(idx, 'memahami', e.target.value)}
+                          className="w-full text-xs px-2.5 py-1.5 rounded-md border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-medium text-slate-600 mb-0.5">Mengaplikasikan</label>
+                        <textarea
+                          rows={2}
+                          value={item.mengaplikasikan}
+                          onChange={(e) => handlePertemuanChange(idx, 'mengaplikasikan', e.target.value)}
+                          className="w-full text-xs px-2.5 py-1.5 rounded-md border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-medium text-slate-600 mb-0.5">Merefleksikan</label>
+                        <textarea
+                          rows={2}
+                          value={item.merefleksikan}
+                          onChange={(e) => handlePertemuanChange(idx, 'merefleksikan', e.target.value)}
+                          className="w-full text-xs px-2.5 py-1.5 rounded-md border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* E. ASESMEN */}
+                <div className="space-y-2.5 pt-2 border-t border-slate-200">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                    E. Asesmen (Dapat Diedit)
+                  </h3>
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
+                      Asesmen Formatif — Assessment for Learning (Awal)
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={plan.asesmen.formatifAwal}
+                      onChange={(e) => handleAsesmenChange('formatifAwal', e.target.value)}
+                      className="w-full text-xs px-3 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
+                      Asesmen Formatif — Assessment as Learning (Proses)
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={plan.asesmen.formatifProses}
+                      onChange={(e) => handleAsesmenChange('formatifProses', e.target.value)}
+                      className="w-full text-xs px-3 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
+                      Asesmen Sumatif — Assessment of Learning (Akhir)
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={plan.asesmen.sumatifAkhir}
+                      onChange={(e) => handleAsesmenChange('sumatifAkhir', e.target.value)}
+                      className="w-full text-xs px-3 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                    />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* PANEL KANAN: Pratinjau Dokumen Resmi Siap Cetak (7 kolom di layar XL) */}
+            <section className="xl:col-span-7 flex flex-col gap-3 print-full-width">
+              {/* Toolbar Pratinjau (Tidak ikut tercetak) */}
+              <div className="no-print bg-white rounded-xl border border-slate-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-xs">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-bold text-slate-800">Pratinjau Dokumen Resmi (A4)</span>
+                  <span className="text-[11px] text-slate-500 hidden sm:inline">
+                    • Sinkron real-time dengan input &amp; AI
+                  </span>
+                </div>
+
+                <label className="flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={showTagsInPrint}
+                    onChange={(e) => setShowTagsInPrint(e.target.checked)}
+                    className="rounded border-slate-300 text-emerald-700 focus:ring-emerald-600 cursor-pointer"
+                  />
+                  <span>Tampilkan Label Tag [Berkesadaran / Literasi / Numerasi] saat Cetak</span>
+                </label>
+              </div>
+
+              {/* Kertas Dokumen Resmi */}
+              <div className="bg-slate-200/70 p-2 sm:p-6 rounded-xl flex justify-center overflow-x-auto print-full-width">
+                <div
+                  ref={documentRef}
+                  className={`doc-paper w-full max-w-[210mm] min-h-[297mm] p-5 sm:p-8 shadow-md border border-slate-300 ${
+                    !showTagsInPrint ? 'hide-dl-tags' : ''
+                  }`}
+                >
+                  {/* Judul Dokumen */}
+                  <div className="text-center mb-3">
+                    <h2 className="text-[14pt] font-bold uppercase tracking-wide underline underline-offset-4">
+                      RENCANA PEMBELAJARAN MENDALAM
+                    </h2>
+                    <p className="text-[10.5pt] font-semibold mt-0.5">
+                      KURIKULUM MERDEKA — {identitas.namaSekolah || 'SATUAN PENDIDIKAN'}
+                    </p>
+                  </div>
+
+                  {/* A. IDENTITAS */}
+                  <table className="mb-3 identitas-table">
+                    <thead>
+                      <tr>
+                        <th colSpan="3" className="doc-section-header text-left">
+                          A. IDENTITAS PEMBELAJARAN
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td className="w-[34%] font-semibold">Nama Penyusun / Guru</td>
+                        <td className="w-[3%] text-center">:</td>
+                        <td className="w-[63%]">{identitas.namaGuru || '-'}</td>
+                      </tr>
+                      <tr>
+                        <td className="font-semibold">Nama Sekolah</td>
+                        <td className="text-center">:</td>
+                        <td>{identitas.namaSekolah || '-'}</td>
+                      </tr>
+                      <tr>
+                        <td className="font-semibold">Mata Pelajaran</td>
+                        <td className="text-center">:</td>
+                        <td>{identitas.mapel || '-'}</td>
+                      </tr>
+                      <tr>
+                        <td className="font-semibold">Tahun Pelajaran</td>
+                        <td className="text-center">:</td>
+                        <td>{identitas.tahunPelajaran || '-'}</td>
+                      </tr>
+                      <tr>
+                        <td className="font-semibold">Fase / Kelas / Semester</td>
+                        <td className="text-center">:</td>
+                        <td>{identitas.faseKelas || '-'}</td>
+                      </tr>
+                      <tr>
+                        <td className="font-semibold">Jumlah Pertemuan</td>
+                        <td className="text-center">:</td>
+                        <td>{identitas.jumlahPertemuan || '-'}</td>
+                      </tr>
+                      <tr>
+                        <td className="font-semibold">Alokasi Waktu per Pertemuan</td>
+                        <td className="text-center">:</td>
+                        <td>{identitas.alokasiWaktu || '-'}</td>
+                      </tr>
+                      <tr>
+                        <td className="font-semibold">Materi Pokok</td>
+                        <td className="text-center">:</td>
+                        <td className="font-semibold">{identitas.materiPokok || '-'}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  {/* B. IDENTIFIKASI */}
+                  <table className="mb-4">
+                    <thead>
+                      <tr>
+                        <th colSpan="2" className="doc-section-header text-left">
+                          B. IDENTIFIKASI
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td className="w-[30%] font-semibold">Kesiapan Murid</td>
+                        <td className="w-[70%] text-justify">{plan.kesiapanMurid}</td>
+                      </tr>
+                      <tr>
+                        <td className="font-semibold">Karakteristik Mata Pelajaran</td>
+                        <td className="text-justify">{plan.karakteristikMapel}</td>
+                      </tr>
+                      <tr>
+                        <td className="font-semibold">Dimensi Profil Lulusan</td>
+                        <td>
+                          <div data-word-dpl-container="true" className="grid-dpl">
+                            {DPL_LIST.map((dpl) => {
+                              const checked = Boolean(plan.selectedDpl[dpl.id]);
+                              return (
+                                <div
+                                  key={dpl.id}
+                                  className="dpl-box"
+                                >
+                                  <span className="font-bold mr-1">
+                                    [{checked ? '√' : ' '}]
+                                  </span>
+                                  <span className="font-semibold">{dpl.code}:</span>{' '}
+                                  <span>{dpl.label}</span>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  {/* C. DESAIN PEMBELAJARAN */}
+                  <table className="mb-4">
+                    <thead>
+                      <tr>
+                        <th colSpan="2" className="doc-section-header text-left">
+                          C. DESAIN PEMBELAJARAN
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td className="w-[30%] font-semibold">Tujuan Pembelajaran</td>
+                        <td className="w-[70%]" data-word-tp-container="true">
+                          {renderTujuanPembelajaran(plan.tujuanPembelajaran)}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colSpan="2" className="font-semibold bg-[#F3F4F6]">
+                          Kerangka Pembelajaran
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="font-semibold pl-4">1. Praktik Pedagogis</td>
+                        <td className="text-justify">{plan.praktikPedagogis}</td>
+                      </tr>
+                      <tr>
+                        <td className="font-semibold pl-4">2. Kemitraan Pembelajaran</td>
+                        <td className="text-justify">{plan.kemitraanPembelajaran}</td>
+                      </tr>
+                      <tr>
+                        <td className="font-semibold pl-4">3. Lingkungan Pembelajaran</td>
+                        <td className="text-justify">{plan.lingkunganPembelajaran}</td>
+                      </tr>
+                      <tr>
+                        <td className="font-semibold pl-4">4. Pemanfaatan Digital</td>
+                        <td className="text-justify">{plan.pemanfaatanDigital}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  {/* D. PENGALAMAN BELAJAR & AKTIVITAS PEMBELAJARAN */}
+                  <table className="mb-4">
+                    <thead>
+                      <tr>
+                        <th colSpan="3" className="doc-section-header text-left">
+                          D. PENGALAMAN BELAJAR &amp; AKTIVITAS PEMBELAJARAN
+                        </th>
+                      </tr>
+                      <tr className="bg-slate-50">
+                        <th className="w-[18%] text-left">Pertemuan</th>
+                        <th className="w-[20%] text-left">Tahap / Prinsip</th>
+                        <th className="w-[62%] text-left">Skenario Aktivitas Pembelajaran Mendalam</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {plan.pertemuanList.map((p, idx) => (
+                        <React.Fragment key={idx}>
+                          <tr>
+                            <td rowSpan="3" className="font-bold align-middle text-center">
+                              {p.pertemuanKe}
+                              <div className="text-[9.5pt] font-normal text-slate-600 mt-1">
+                                ({identitas.alokasiWaktu || '2 x 45 menit'})
+                              </div>
+                            </td>
+                            <td className="font-semibold">
+                              Memahami
+                              <div className="text-[9.5pt] font-normal text-slate-600">
+                                (Konsep, Pemantik &amp; Literasi)
+                              </div>
+                            </td>
+                            <td
+                              data-word-exp-container="true"
+                              data-raw-exp={p.memahami}
+                            >
+                              {renderActivityBullets(p.memahami)}
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="font-semibold">
+                              Mengaplikasikan
+                              <div className="text-[9.5pt] font-normal text-slate-600">
+                                (Praktik, Masalah &amp; Numerasi)
+                              </div>
+                            </td>
+                            <td
+                              data-word-exp-container="true"
+                              data-raw-exp={p.mengaplikasikan}
+                            >
+                              {renderActivityBullets(p.mengaplikasikan)}
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="font-semibold">
+                              Merefleksikan
+                              <div className="text-[9.5pt] font-normal text-slate-600">
+                                (Evaluasi Diri &amp; Kesimpulan)
+                              </div>
+                            </td>
+                            <td
+                              data-word-exp-container="true"
+                              data-raw-exp={p.merefleksikan}
+                            >
+                              {renderActivityBullets(p.merefleksikan)}
+                            </td>
+                          </tr>
+                        </React.Fragment>
+                      ))}
+                    </tbody>
+                  </table>
+
+                  {/* E. ASESMEN */}
+                  <table className="mb-6">
+                    <thead>
+                      <tr>
+                        <th colSpan="3" className="doc-section-header text-left">
+                          E. ASESMEN PEMBELAJARAN
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td rowSpan="2" className="w-[24%] font-semibold">
+                          Asesmen Formatif
+                        </td>
+                        <td className="w-[26%] font-semibold">
+                          Assessment for Learning (Awal)
+                        </td>
+                        <td className="w-[50%] text-justify">{plan.asesmen.formatifAwal}</td>
+                      </tr>
+                      <tr>
+                        <td className="font-semibold">
+                          Assessment as Learning (Proses)
+                        </td>
+                        <td className="text-justify">{plan.asesmen.formatifProses}</td>
+                      </tr>
+                      <tr>
+                        <td className="font-semibold">
+                          Asesmen Sumatif
+                        </td>
+                        <td className="font-semibold">
+                          Assessment of Learning (Akhir)
+                        </td>
+                        <td className="text-justify">{plan.asesmen.sumatifAkhir}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  {/* F. BAGIAN PENGESAHAN / TANDA TANGAN (Dua kolom tanpa garis tabel) */}
+                  <div className="mt-5 avoid-break" data-word-sig-container="true">
+                    <div className="sig-grid">
+                      {/* Kolom Kiri: Kepala Sekolah */}
+                      <div className="sig-col">
+                        <div className="h-[22px]">&nbsp;</div>
+                        <p>Mengetahui,</p>
+                        <p className="font-semibold">Kepala Sekolah</p>
+                        <div className="sig-space"></div>
+                        <p className="font-bold underline underline-offset-4">
+                          {displayNamaKepsek}
+                        </p>
+                        <p className="text-[10.5pt] mt-0.5 min-h-[16px]">
+                          {identitas.nipKepsek.trim() ? `NIP. ${identitas.nipKepsek.trim()}` : '\u00A0'}
+                        </p>
+                      </div>
+
+                      {/* Kolom Kanan: Guru Mata Pelajaran */}
+                      <div className="sig-col">
+                        <p>{displayKotaTanggal}</p>
+                        <div className="h-[22px]">&nbsp;</div>
+                        <p className="font-semibold">Guru Mata Pelajaran</p>
+                        <div className="sig-space"></div>
+                        <p className="font-bold underline underline-offset-4">
+                          {displayNamaGuru}
+                        </p>
+                        <p className="text-[10.5pt] mt-0.5 min-h-[16px]">
+                          {identitas.nipGuru.trim() ? `NIP. ${identitas.nipGuru.trim()}` : '\u00A0'}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
